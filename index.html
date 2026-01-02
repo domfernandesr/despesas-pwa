@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despesas</title>
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1976d2">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #f2f2f2;
+        }
+        .total {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Despesas de Janeiro</h2>
+
+<table>
+    <tr>
+        <th></th>
+        <th>Descrição</th>
+        <th>Valor (R$)</th>
+        <th>Venc.</th>
+    </tr>
+
+    <tr><td><input type="checkbox" value="34" onclick="calcular()"></td><td>Bateria</td><td>34,00</td><td>10/jan</td></tr>
+    <tr><td><input type="checkbox" value="52.45" onclick="calcular()"></td><td>Embreagem</td><td>52,45</td><td>10/jan</td></tr>
+    <tr><td><input type="checkbox" value="75" onclick="calcular()"></td><td>Energia</td><td>75,00</td><td>10/jan</td></tr>
+    <tr><td><input type="checkbox" value="50" onclick="calcular()"></td><td>Sofá</td><td>50,00</td><td>10/jan</td></tr>
+    <tr><td><input type="checkbox" value="750" onclick="calcular()"></td><td>Aluguel</td><td>750,00</td><td>15/jan</td></tr>
+    <tr><td><input type="checkbox" value="44.95" onclick="calcular()"></td><td>Internet</td><td>44,95</td><td>20/jan</td></tr>
+    <tr><td><input type="checkbox" value="45" onclick="calcular()"></td><td>Água</td><td>45,00</td><td>20/jan</td></tr>
+    <tr><td><input type="checkbox" value="537.44" onclick="calcular()"></td><td>Carro</td><td>537,44</td><td>25/jan</td></tr>
+</table>
+
+<div class="total">
+    Total selecionado: R$ <span id="total">0,00</span>
+</div>
+
+<script>
+function calcular() {
+    let total = 0;
+    document.querySelectorAll('input[type=checkbox]:checked')
+        .forEach(cb => total += parseFloat(cb.value));
+
+    document.getElementById('total').innerText =
+        total.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+}
+
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
